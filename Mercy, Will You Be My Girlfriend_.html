@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Will You Be My Girlfriend?</title>
+<meta name="claude:search" content="A playful romantic proposal page that asks the visitor to be the sender’s girlfriend. The No button runs away from the cursor and fades out, while the Yes button grows. Clicking Yes shows a celebration with confetti hearts. Similar to a will you be my valentine prank site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBEFE8; --bg2:#F6D9CF; --ink:#3A1F1A; --soft:#8A5A4F;
+  --rose:#D6455D; --rose-d:#B33049; --gold:#C9A227; --card:#FFF8F4;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#22110F;--bg2:#3A1B1D;--ink:#FBEAE4;--soft:#D9A89D;--rose:#F0607A;--rose-d:#D6455D;--card:#2E1816;color-scheme:dark;}
+}
+:root[data-theme="dark"]{--bg:#22110F;--bg2:#3A1B1D;--ink:#FBEAE4;--soft:#D9A89D;--rose:#F0607A;--rose-d:#D6455D;--card:#2E1816;color-scheme:dark;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{
+  min-height:100%;height:100%;overflow:hidden;
+  font-family:'Inter',system-ui,sans-serif;color:var(--ink);
+  background:radial-gradient(circle at 30% 20%,var(--bg2),var(--bg) 65%);
+  background-color:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+}
+#floaters{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.heart{position:absolute;bottom:-40px;opacity:0;animation:rise linear infinite;color:var(--rose)}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.35}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+
+.card{
+  position:relative;z-index:2;text-align:center;
+  background:var(--card);border:1px solid rgba(214,69,93,.25);
+  border-radius:24px;padding:44px 32px 40px;margin:20px;max-width:520px;width:100%;
+  box-shadow:0 24px 60px rgba(120,40,50,.18);
+  animation:pop .9s cubic-bezier(.2,.9,.3,1.2) both;
+}
+@keyframes pop{from{opacity:0;transform:scale(.88) translateY(20px)}to{opacity:1;transform:none}}
+.big{font-size:3.4rem;display:inline-block;animation:beat 1.4s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}20%{transform:scale(1.18)}40%{transform:scale(1)}60%{transform:scale(1.12)}}
+h1{font-family:'Playfair Display',serif;font-weight:600;font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.2;margin:14px 0 10px}
+.sub{color:var(--soft);font-style:italic;font-family:'Playfair Display',serif;font-size:1.05rem}
+.btns{margin-top:34px;display:flex;gap:18px;justify-content:center;align-items:center;min-height:64px;flex-wrap:wrap}
+button{font-family:inherit;border:none;cursor:pointer;border-radius:999px;font-weight:600}
+#yes{
+  background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;
+  font-size:1.05rem;padding:14px 34px;
+  box-shadow:0 10px 24px rgba(214,69,93,.4);
+  transition:transform .35s ease,box-shadow .3s ease;transform-origin:center;
+}
+#yes:hover{box-shadow:0 14px 30px rgba(214,69,93,.55)}
+#no{
+  background:transparent;color:var(--soft);border:1.5px solid var(--soft);
+  font-size:1rem;padding:12px 28px;
+  transition:opacity .35s ease,transform .35s ease,left .45s cubic-bezier(.2,.9,.3,1),top .45s cubic-bezier(.2,.9,.3,1);
+}
+#no.fleeing{position:fixed;z-index:50}
+#no.gone{opacity:0;transform:scale(.4) rotate(-12deg)}
+.taunt{margin-top:22px;min-height:1.4em;color:var(--soft);font-size:.95rem}
+
+#win{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:radial-gradient(circle at 50% 30%,var(--bg2),var(--bg) 70%);text-align:center}
+#win.show{display:flex;animation:fadeIn .8s ease both}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+#win .inner{max-width:560px;position:relative;z-index:2}
+#win h2{font-family:'Playfair Display',serif;font-size:clamp(2rem,7vw,3.1rem);line-height:1.2;margin:14px 0 16px}
+#win h2 em{color:var(--rose);font-style:italic}
+#win p{font-size:1.2rem;color:var(--soft);font-family:'Playfair Display',serif;font-style:italic}
+#win .note{margin:30px auto 0;max-width:460px;padding:22px 24px;border-radius:18px;background:var(--card);border:1px solid rgba(214,69,93,.25);box-shadow:0 14px 36px rgba(120,40,50,.14);opacity:0;animation:noteIn 1.2s ease 2.2s forwards}
+#win .note p{font-size:1.05rem;line-height:1.7;color:var(--ink);font-style:italic}
+#win .note .sign{margin-top:12px;color:var(--rose);font-style:normal;font-weight:600}
+@keyframes noteIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+canvas{position:fixed;inset:0;z-index:101;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.heart,.big{animation:none}}
+</style>
+</head>
+<body>
+<div id="floaters"></div>
+
+<main class="card" id="card">
+  <div class="big">💘</div>
+  <h1>Mercy, will you be my girlfriend?</h1>
+  <p class="sub">I’ve thought about this a lot, Mercy. Choose wisely.</p>
+  <div class="btns" id="btns">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No</button>
+  </div>
+  <p class="taunt" id="taunt"></p>
+</main>
+
+<section id="win" aria-live="polite">
+  <div class="inner">
+    <div class="big">🎉</div>
+    <h2>Congratulations, Mercy, on bagging a <em>world-class boyfriend!</em></h2>
+    <p>Take good care of him. 💕</p>
+    <div class="note">
+      <p>Mercy, you make ordinary days brighter and my heart lighter. I promise to make you laugh, to show up for you, and to choose you again and again. Thank you for saying yes.</p>
+      <p class="sign">Yours, John 💌</p>
+    </div>
+  </div>
+</section>
+<canvas id="fx"></canvas>
+
+<script>
+(function(){
+  var yes=document.getElementById('yes'), no=document.getElementById('no'),
+      taunt=document.getElementById('taunt'), win=document.getElementById('win'),
+      card=document.getElementById('card');
+  var TRIGGER=120, count=0, busy=false;
+  var lines=["Nice try 😏","Too slow!","Are you sure about that?","The button has other plans.","Oops, it moved.","Not today!","You can’t catch it 🏃","Just press Yes, Mercy.","Really? Try again.","It’s shy.","Almost… not really."];
+
+  /* floating hearts */
+  var f=document.getElementById('floaters');
+  for(var i=0;i<18;i++){
+    var h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','❤'][i%3];
+    h.style.left=Math.random()*100+'vw';h.style.fontSize=(14+Math.random()*22)+'px';
+    var d=9+Math.random()*10;h.style.animationDuration=d+'s';h.style.animationDelay=(-Math.random()*d)+'s';
+    f.appendChild(h);
+  }
+
+  function rect(el){return el.getBoundingClientRect()}
+  function place(){
+    var m=14, w=no.offsetWidth, hgt=no.offsetHeight, vw=innerWidth, vh=innerHeight;
+    var yr=rect(yes), cr=rect(card), best=null;
+    for(var t=0;t<40;t++){
+      var x=m+Math.random()*(vw-w-2*m), y=m+Math.random()*(vh-hgt-2*m);
+      var cx=x+w/2, cy=y+hgt/2;
+      var farFromYes = cx<yr.left-60||cx>yr.right+60||cy<yr.top-60||cy>yr.bottom+60;
+      var farFromPointer = !lastP || Math.hypot(cx-lastP.x,cy-lastP.y)>220;
+      if(farFromYes&&farFromPointer){best={x:x,y:y};break}
+      best=best||{x:x,y:y};
+    }
+    return best;
+  }
+  var lastP=null;
+
+  function flee(){
+    if(busy||win.classList.contains('show'))return;
+    busy=true;count++;
+    if(!no.classList.contains('fleeing')){
+      var r=rect(no);no.style.left=r.left+'px';no.style.top=r.top+'px';
+      no.classList.add('fleeing');
+      /* keep layout width stable so Yes stays centred */
+      var ph=document.createElement('span');ph.style.cssText='display:inline-block;width:'+r.width+'px;height:'+r.height+'px';ph.id='ph';
+      document.getElementById('btns').appendChild(ph);
+    }
+    no.classList.add('gone');                 /* fade out */
+    setTimeout(function(){
+      var p=place();no.style.left=p.x+'px';no.style.top=p.y+'px';
+      no.classList.remove('gone');            /* fade back in elsewhere */
+      busy=false;
+    },380);
+    taunt.textContent=lines[Math.floor(Math.random()*lines.length)];
+    /* Yes grows, No shrinks */
+    var s=Math.min(1+count*0.06,1.7);
+    yes.style.transform='scale('+s+')';
+    no.style.fontSize=Math.max(1-count*0.03,0.7)+'rem';
+  }
+
+  function near(x,y){
+    var r=rect(no);
+    var dx=Math.max(r.left-x,0,x-r.right), dy=Math.max(r.top-y,0,y-r.bottom);
+    return Math.hypot(dx,dy)<TRIGGER;
+  }
+  addEventListener('pointermove',function(e){lastP={x:e.clientX,y:e.clientY};if(near(e.clientX,e.clientY))flee()},{passive:true});
+  addEventListener('pointerdown',function(e){lastP={x:e.clientX,y:e.clientY};if(near(e.clientX,e.clientY)){e.preventDefault();flee()}},{passive:false});
+  no.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();flee()});
+  no.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();flee()}});
+  no.setAttribute('aria-label','No (this button will not cooperate)');
+
+  /* YES → celebration */
+  var cv=document.getElementById('fx'),ctx=cv.getContext('2d'),parts=[],raf=null;
+  function size(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+  size();addEventListener('resize',size);
+  function burst(n){
+    var cols=['#D6455D','#F0607A','#C9A227','#F6D9CF','#B33049'];
+    for(var i=0;i<n;i++)parts.push({x:innerWidth/2,y:innerHeight*0.4,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,g:.22+Math.random()*.1,
+      s:10+Math.random()*16,c:cols[i%cols.length],ch:Math.random()<.6?'♥':'●',r:Math.random()*6,vr:(Math.random()-.5)*.2,life:200+Math.random()*100});
+  }
+  function tick(){
+    ctx.clearRect(0,0,innerWidth,innerHeight);
+    parts=parts.filter(function(p){return p.life>0&&p.y<innerHeight+40});
+    parts.forEach(function(p){
+      p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life--;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.min(1,p.life/60);
+      ctx.fillStyle=p.c;ctx.font=p.s+'px sans-serif';ctx.textAlign='center';ctx.fillText(p.ch,0,0);ctx.restore();
+    });
+    if(parts.length)raf=requestAnimationFrame(tick);else raf=null;
+  }
+  yes.addEventListener('click',function(){
+    win.classList.add('show');no.style.display='none';
+    burst(140);if(!raf)tick();
+    var n=0,iv=setInterval(function(){burst(60);if(!raf)tick();if(++n>5)clearInterval(iv)},700);
+  });
+})();
+</script>
+</body>
+</html>
